@@ -198,12 +198,25 @@ alt-shift-l = ['join-with right', 'mode main']
 
 [[on-window-detected]]
 if.app-id = "com.apple.iphonesimulator"
+check-further-callbacks = true
 run = ["layout floating"]
+
+[[on-window-detected]]
+if.app-id = "com.apple.iphonesimulator"
+run = ["move-node-to-workspace 2"]
+
+[[on-window-detected]]
+if.app-id = "com.apple.dt.Devices"
+run = ["move-node-to-workspace 2"]
 
 [[on-window-detected]]
 if.app-id = "com.mitchellh.ghostty"
 check-further-callbacks = true
 run = ["layout floating"]
+
+[[on-window-detected]]
+if.app-id = "com.mitchellh.ghostty"
+run = ["move-node-to-workspace A"]
 
 [[on-window-detected]]
 if.app-id = "com.apple.finder"
@@ -216,3 +229,114 @@ run = ["layout floating"]
 [[on-window-detected]]
 if.app-id = "com.apple.preview"
 run = ["layout floating"]
+
+[[on-window-detected]]
+if.app-id = "com.apple.dt.Xcode"
+run = ["move-node-to-workspace Z"]
+
+[[on-window-detected]]
+if.app-id = "com.anthropic.claudefordesktop"
+run = ["move-node-to-workspace Z"]
+
+[[on-window-detected]]
+if.app-id = "app.cluster.desktop"
+run = ["move-node-to-workspace W"]
+
+[[on-window-detected]]
+if.app-id = "ai.clusterbase.desktop2"
+run = ["move-node-to-workspace W"]
+
+[[on-window-detected]]
+if.app-name-regex-substring = "^cluster$"
+if.window-title-regex-substring = "^Cluster$"
+run = ["move-node-to-workspace W"]
+
+[[on-window-detected]]
+if.app-id = "app.zen-browser.zen"
+run = ["move-node-to-workspace S"]
+
+[[on-window-detected]]
+if.app-id = "com.docker.docker"
+run = ["move-node-to-workspace R"]
+
+[[on-window-detected]]
+if.app-id = "com.github.GitHubClient"
+run = ["move-node-to-workspace G"]
+
+[[on-window-detected]]
+if.app-id = "md.obsidian"
+run = ["move-node-to-workspace O"]
+
+[[on-window-detected]]
+if.app-id = "com.writer-computer"
+run = ["move-node-to-workspace O"]
+
+# Cluster Notes — installed build
+[[on-window-detected]]
+if.app-id = "ai.clusterbase.notes"
+run = ["move-node-to-workspace O"]
+
+# Cluster Notes — `tauri dev` runs a bare binary with no bundle id
+# (app-bundle-id reports NULL), so match the process name + window title.
+# Name alone would also catch Apple Notes: the regex is case-insensitive.
+[[on-window-detected]]
+if.app-name-regex-substring = "^notes$"
+if.window-title-regex-substring = "Cluster Notes"
+run = ["move-node-to-workspace O"]
+
+[[on-window-detected]]
+if.app-id = "com.linear"
+run = ["move-node-to-workspace X"]
+
+[[on-window-detected]]
+if.app-id = "dev.cluster.tasks"
+run = ["move-node-to-workspace X"]
+
+[[on-window-detected]]
+if.app-id = "com.electron.kontena-lens"
+run = ["move-node-to-workspace D"]
+
+[[on-window-detected]]
+if.app-id = "com.usebruno.app"
+run = ["move-node-to-workspace E"]
+
+[[on-window-detected]]
+if.app-id = "com.apple.MobileSMS"
+run = ["move-node-to-workspace M"]
+
+[[on-window-detected]]
+if.app-id = "com.apple.mail"
+run = ["move-node-to-workspace M"]
+
+[[on-window-detected]]
+if.app-id = "com.fastmail.mac.Fastmail"
+run = ["move-node-to-workspace F"]
+
+[[on-window-detected]]
+if.app-id = "com.todesktop.2601167vjw8xe"
+run = ["move-node-to-workspace F"]
+
+# Blink Swift
+[[on-window-detected]]
+if.app-id = "app.cluster.blink"
+run = ["move-node-to-workspace B"]
+
+# Blink Chromium
+[[on-window-detected]]
+if.app-id = "com.cluster.blink"
+run = ["move-node-to-workspace B"]
+
+[[on-window-detected]]
+if.app-id = "com.google.Chrome"
+run = ["move-node-to-workspace C"]
+
+[[on-window-detected]]
+if.app-id = "com.apple.Safari"
+run = ["move-node-to-workspace C"]
+
+# HyperDX Prod — Safari web app for the forwarded prod UI (localhost:13000).
+# The UUID is assigned per installation: re-adding the web app to the Dock
+# mints a new bundle id and silently breaks this rule.
+[[on-window-detected]]
+if.app-id = "com.apple.Safari.WebApp.08B1F977-A8A8-4E4F-8455-731309D342C8"
+run = ["move-node-to-workspace Q"]
